@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>CURRENT COIN P2P UPDATED</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CURRENT COIN · Iran campaign + Send/Receive</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Exo+2:wght@300;400;500;600&display=swap">
+    <script src="https://cdn.jsdelivr.net/npm/otpauth@9.2.2/dist/otpauth.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <style>
+        /* ---------- original styles (unchanged) ---------- */
+        :root {
+            --primary-blue: #0d1b3e;
+            --dark-blue: #081229;
+            --navy-blue: #0a1647;
+            --gold-yellow: #FFD700;
+            --light-yellow: #FFED4E;
+            --dark-yellow: #FFB300;
+            --accent-blue: #1e40af;
+            --light-blue: #3b82f6;
+            --white: #ffffff;
+            --light-gray: #e5e7eb;
+            --dark-gray: #1f2937;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --gradient-blue: linear-gradient(135deg, #0d1b3e 0%, #1e3a8a 100%);
+            --gradient-yellow: linear-gradient(135deg, #FFD700 0%, #FFED4E 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Exo 2', sans-serif; }
+        body { background: var(--dark-blue); color: var(--light-gray); min-height: 100vh; background-image: radial-gradient(circle at 15% 30%, rgba(30, 64, 175, 0.15) 0%, transparent 30%), radial-gradient(circle at 85% 70%, rgba(255, 215, 0, 0.1) 0%, transparent 30%), linear-gradient(to bottom, var(--dark-blue), var(--primary-blue)); overflow-x: hidden; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 15px; }
+        header { background: rgba(13, 27, 62, 0.95); border-bottom: 3px solid var(--gold-yellow); padding: 12px 0; position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 14px; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .logo:hover { transform: translateY(-2px); }
+        .logo img { height: 55px; width: auto; filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.4)); transition: transform 0.3s ease; }
+        .logo:hover img { transform: rotate(-5deg); }
+        .logo-text { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 800; background: linear-gradient(135deg, var(--gold-yellow) 0%, var(--light-yellow) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 20px rgba(255, 215, 0, 0.3); letter-spacing: 1px; }
+        .user-info { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .exchange-button { width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 215, 0, 0.15); border: 1.5px solid var(--gold-yellow); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--gold-yellow); cursor: pointer; transition: all 0.3s ease; box-shadow: 0 0 10px rgba(255, 215, 0, 0.2); }
+        .exchange-button:hover { background: var(--gold-yellow); color: var(--dark-blue); transform: scale(1.1); box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+        .balance { background: linear-gradient(135deg, rgba(30, 64, 175, 0.8), rgba(13, 27, 62, 0.9)); padding: 6px 12px; border-radius: 8px; border: 2px solid var(--gold-yellow); box-shadow: 0 0 20px rgba(255, 215, 0, 0.2); transition: all 0.3s ease; }
+        .balance:hover { transform: translateY(-3px); box-shadow: 0 0 30px rgba(255, 215, 0, 0.3); }
+        .balance-amount { font-family: 'Orbitron', sans-serif; font-size: 18px; color: var(--gold-yellow); font-weight: 700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+        .auth-buttons { display: flex; gap: 4px; }
+        .auth-buttons button, #kyc-btn, #security-btn, #withdraw-btn, #logout-btn, #register-btn, #login-btn, .claim-button, .kyc-code-input button, .submit-btn, .btn-sm, #twofa-verify-submit, #verify-kyc-btn, .security-action-btn {
+            padding: 6px 12px !important;
+            font-size: 13px !important;
+            border-radius: 6px !important;
+            gap: 4px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.3px !important;
+            line-height: 1.2 !important;
+            min-height: unset !important;
+        }
+        .claim-button { padding: 8px 20px !important; font-size: 16px !important; border-radius: 8px !important; }
+        #security-btn { background: linear-gradient(135deg, #6366f1, #4f46e5) !important; color: white !important; }
+        #login-passkey-btn { background: linear-gradient(135deg, #6366f1, #4f46e5) !important; color: white !important; margin-left: 4px; }
+        #twofa-setup-content .twofa-verify-group { gap: 4px !important; margin-top: 8px !important; }
+        #twofa-setup-content .twofa-verify-group input { padding: 6px 8px !important; font-size: 14px !important; letter-spacing: 2px !important; }
+        #twofa-setup-content .twofa-verify-group button, #twofa-setup-content .btn-sm, #twofa-enable-submit, #twofa-disable-submit { padding: 4px 6px !important; font-size: 11px !important; border-radius: 4px !important; min-width: 60px !important; }
+        #twofa-setup-content p { margin: 4px 0 !important; font-size: 12px !important; }
+        .twofa-qr-container { padding: 8px !important; margin: 8px 0 !important; }
+        .twofa-qr-container img { max-width: 140px !important; }
+        .twofa-secret-text { font-size: 12px !important; padding: 4px 6px !important; margin: 4px 0 !important; }
+        #kyc-btn.kyc-approved { background: linear-gradient(135deg, #10b981, #059669) !important; }
+        #kyc-btn.kyc-rejected { background: linear-gradient(135deg, #ef4444, #dc2626) !important; }
+        #kyc-btn.kyc-pending { background: linear-gradient(135deg, #f59e0b, #d97706) !important; }
+        #logout-btn { background: linear-gradient(135deg, var(--danger), #991b1b) !important; color: var(--white) !important; }
+        #withdraw-btn { background: linear-gradient(135deg, #0ea5e9, #0284c7) !important; color: white !important; }
+        /* New action buttons for send/receive */
+        .action-btn { background: rgba(255,215,0,0.1); border: 1.5px solid var(--gold-yellow); color: var(--gold-yellow); border-radius: 20px; padding: 6px 14px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 0 8px rgba(255,215,0,0.2); }
+        .action-btn:hover { background: var(--gold-yellow); color: var(--dark-blue); transform: translateY(-2px); box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+        .action-btn i { font-size: 14px; }
+        .main-content { padding: 40px 0; min-height: calc(100vh - 160px); }
+        .mining-section { background: linear-gradient(135deg, rgba(13,27,62,0.9), rgba(8,18,41,0.95)); border-radius: 24px; padding: 40px; margin-top: 25px; border: 2px solid var(--gold-yellow); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(255,215,0,0.15); text-align: center; position: relative; overflow: hidden; backdrop-filter: blur(10px); }
+        .mining-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, var(--gold-yellow), var(--light-blue), var(--gold-yellow)); background-size: 200% 100%; animation: shimmer 3s infinite linear; }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .mining-title { font-family: 'Orbitron', sans-serif; font-size: 36px; margin-bottom: 12px; background: linear-gradient(135deg, var(--gold-yellow), var(--light-yellow)); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 30px rgba(255,215,0,0.4); letter-spacing: 1.5px; }
+        .mining-subtitle { font-size: 18px; color: var(--light-gray); margin-bottom: 30px; opacity: 0.9; }
+        .claim-box { background: linear-gradient(135deg, rgba(30,64,175,0.3), rgba(13,27,62,0.6)); border-radius: 20px; padding: 30px; max-width: 650px; margin: 0 auto; border: 2px solid var(--gold-yellow); position: relative; backdrop-filter: blur(5px); box-shadow: inset 0 0 30px rgba(255,215,0,0.1); }
+        .claim-amount { font-family: 'Orbitron', sans-serif; font-size: 48px; background: linear-gradient(135deg, var(--gold-yellow), var(--light-yellow)); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 20px 0; text-shadow: 0 0 25px rgba(255,215,0,0.5); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .claim-button { background: linear-gradient(135deg, var(--gold-yellow), var(--dark-yellow)); color: var(--dark-blue); border: none; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); margin: 25px 0; display: inline-block; font-family: 'Orbitron', sans-serif; box-shadow: 0 10px 30px rgba(255,215,0,0.3); position: relative; overflow: hidden; }
+        .claim-button::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: 0.5s; }
+        .claim-button:hover:not(:disabled) { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px rgba(255,215,0,0.5); }
+        .claim-button:hover:not(:disabled)::before { left: 100%; }
+        .claim-button:disabled { background: linear-gradient(135deg, #4b5563, #6b7280); color: #9ca3af; cursor: not-allowed; transform: none; box-shadow: none; }
+        .timer-container { margin-top: 30px; padding: 20px; background: linear-gradient(135deg, rgba(13,27,62,0.7), rgba(30,64,175,0.3)); border-radius: 15px; display: inline-block; border: 1px solid rgba(255,215,0,0.3); box-shadow: 0 0 20px rgba(255,215,0,0.1); }
+        .timer-label { font-size: 16px; color: var(--light-yellow); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        #countdown-timer { font-family: 'Orbitron', sans-serif; font-size: 32px; color: var(--light-yellow); text-shadow: 0 0 15px rgba(255,215,0,0.7); letter-spacing: 3px; font-weight: 700; }
+        .kyc-verification-card { background: linear-gradient(135deg, rgba(13,27,62,0.8), rgba(30,64,175,0.4)); border-radius: 18px; padding: 22px; margin: 25px auto 0; max-width: 650px; border: 1px solid rgba(255,215,0,0.3); backdrop-filter: blur(5px); }
+        .kyc-status-badge { display: inline-block; padding: 4px 12px; border-radius: 30px; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; }
+        .kyc-status-approved { background: rgba(16, 185, 129, 0.3); color: #10b981; border: 1px solid #10b981; }
+        .kyc-status-rejected { background: rgba(239, 68, 68, 0.3); color: #f87171; border: 1px solid #ef4444; }
+        .kyc-status-pending { background: rgba(245, 158, 11, 0.3); color: #fbbf24; border: 1px solid #f59e0b; }
+        .kyc-status-none { background: rgba(156, 163, 175, 0.3); color: #9ca3af; border: 1px solid #6b7280; }
+        .kyc-code-input { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+        .kyc-code-input input { flex: 1; padding: 6px 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.3); border-radius: 8px; color: var(--white); font-size: 14px; text-align: center; letter-spacing: 2px; font-weight: 600; }
+        .kyc-code-input button { background: linear-gradient(135deg, var(--gold-yellow), var(--dark-yellow)); color: var(--dark-blue); border: none; cursor: pointer; white-space: nowrap; }
+        .kyc-countdown { font-family: 'Orbitron', sans-serif; font-size: 20px; color: var(--light-yellow); margin: 8px 0 5px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 40px; }
+        .stat-box { background: linear-gradient(135deg, rgba(13,27,62,0.8), rgba(30,64,175,0.4)); padding: 22px; border-radius: 18px; border: 1px solid rgba(255,215,0,0.3); text-align: center; transition: all 0.3s ease; backdrop-filter: blur(5px); }
+        .stat-box:hover { transform: translateY(-5px); border-color: var(--gold-yellow); box-shadow: 0 10px 30px rgba(255,215,0,0.2); }
+        .stat-value { font-family: 'Orbitron', sans-serif; font-size: 28px; color: var(--gold-yellow); margin: 12px 0; text-shadow: 0 0 15px rgba(255,215,0,0.4); }
+        .stat-label { color: var(--light-gray); font-size: 15px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(8,18,41,0.9); z-index: 1001; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .modal-content { background: linear-gradient(135deg, var(--primary-blue), var(--navy-blue)); width: 90%; max-width: 800px; border-radius: 20px; padding: 25px; border: 2px solid var(--gold-yellow); box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,215,0,0.2); position: relative; animation: modalAppear 0.4s cubic-bezier(0.4,0,0.2,1); }
+        @keyframes modalAppear { from { opacity: 0; transform: scale(0.9) translateY(30px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 24px; color: var(--gold-yellow); cursor: pointer; transition: all 0.3s ease; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .close-modal:hover { color: var(--white); background: rgba(255,215,0,0.1); transform: rotate(90deg); }
+        .modal-title { font-family: 'Orbitron', sans-serif; font-size: 24px; background: linear-gradient(135deg, var(--gold-yellow), var(--light-yellow)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 15px; text-align: center; letter-spacing: 1px; }
+        .exchange-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 20px; }
+        .exchange-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,215,0,0.2); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: 0.3s; }
+        .exchange-item:hover { border-color: var(--gold-yellow); box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+        .exchange-logo { width: 50px; height: 50px; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 0 8px gold); }
+        .exchange-name { font-family: 'Orbitron', sans-serif; font-size: 16px; color: var(--gold-yellow); font-weight: 600; }
+        .exchange-status { margin-top: 4px; font-size: 12px; padding: 2px 8px; border-radius: 20px; background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 4px; color: var(--light-gray); font-weight: 500; font-size: 14px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 8px 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.3); border-radius: 8px; color: var(--white); transition: all 0.3s ease; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold-yellow); background: rgba(255,255,255,0.12); box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+        .submit-btn { background: linear-gradient(135deg, var(--gold-yellow), var(--dark-yellow)); color: var(--dark-blue); border: none; cursor: pointer; transition: all 0.3s cubic-bezier(0.4,0,0.2,1); margin-top: 8px; }
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,215,0,0.4); background: linear-gradient(135deg, var(--light-yellow), var(--gold-yellow)); }
+        .form-footer { text-align: center; margin-top: 15px; color: var(--light-gray); font-size: 13px; }
+        .form-footer a { color: var(--gold-yellow); text-decoration: none; font-weight: 600; }
+        footer { background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue)); border-top: 2px solid var(--gold-yellow); padding: 20px 0; margin-top: 50px; }
+        .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .copyright { color: var(--light-gray); font-size: 13px; }
+        .social-links { display: flex; gap: 12px; }
+        .social-links a { color: var(--gold-yellow); font-size: 18px; transition: all 0.3s ease; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,215,0,0.1); }
+        .social-links a:hover { color: var(--primary-blue); background: var(--gold-yellow); transform: translateY(-5px); box-shadow: 0 10px 20px rgba(255,215,0,0.3); }
+        .notification { position: fixed; top: 90px; right: 20px; padding: 12px 20px; border-radius: 8px; color: var(--dark-blue); font-weight: 600; z-index: 1002; opacity: 0; transform: translateX(100px); transition: all 0.5s cubic-bezier(0.4,0,0.2,1); max-width: 280px; backdrop-filter: blur(10px); border-left: 5px solid; box-shadow: 0 10px 30px rgba(0,0,0,0.3); font-size: 13px; }
+        .notification.show { opacity: 1; transform: translateX(0); }
+        .notification.success { background: linear-gradient(135deg, rgba(16,185,129,0.95), rgba(34,197,94,0.95)); border-left-color: var(--success); }
+        .notification.error { background: linear-gradient(135deg, rgba(239,68,68,0.95), rgba(220,38,38,0.95)); border-left-color: var(--danger); color: var(--white); }
+        .notification.info { background: linear-gradient(135deg, rgba(59,130,246,0.95), rgba(37,99,235,0.95)); border-left-color: var(--info); color: white; }
+        .large-coin-logo { width: 100px; height: 100px; margin: 0 auto 15px; display: block; filter: drop-shadow(0 0 25px rgba(255,215,0,0.5)); animation: float 4s ease-in-out infinite; cursor: pointer; transition: transform 0.3s ease; }
+        .large-coin-logo:hover { transform: scale(1.1) rotate(10deg); }
+        @keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(5deg); } }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 30px; }
+        .feature-card { background: linear-gradient(135deg, rgba(13,27,62,0.8), rgba(30,64,175,0.4)); padding: 18px; border-radius: 16px; border: 1px solid rgba(255,215,0,0.3); text-align: center; transition: all 0.3s ease; }
+        .feature-card:hover { transform: translateY(-5px); border-color: var(--gold-yellow); box-shadow: 0 10px 30px rgba(255,215,0,0.2); }
+        .feature-icon { font-size: 30px; color: var(--gold-yellow); margin-bottom: 12px; }
+        .user-progress { margin: 20px auto; max-width: 600px; background: rgba(13,27,62,0.7); border-radius: 10px; padding: 15px; border: 1px solid rgba(255,215,0,0.3); }
+        .progress-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; margin: 10px 0; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-yellow), var(--light-yellow)); border-radius: 4px; width: 0%; transition: width 1s ease; }
+        .twofa-qr-container { background: white; padding: 8px; border-radius: 12px; margin: 8px 0; display: flex; justify-content: center; }
+        .twofa-qr-container img { max-width: 140px; image-rendering: pixelated; }
+        .twofa-secret-text { font-family: monospace; background: rgba(0,0,0,0.4); border-radius: 6px; letter-spacing: 1px; color: var(--light-yellow); word-break: break-all; }
+        .twofa-verify-group { display: flex; gap: 6px; margin-top: 10px; }
+        .twofa-verify-group input { flex: 1; padding: 8px; background: rgba(255,255,255,0.08); border: 1px solid var(--gold-yellow); border-radius: 8px; color: white; font-size: 16px; text-align: center; letter-spacing: 4px; }
+        .btn-sm { background: rgba(255,215,0,0.2); border: 1px solid var(--gold-yellow); color: var(--light-yellow); cursor: pointer; transition: 0.2s; }
+        .btn-sm:hover { background: var(--gold-yellow); color: var(--dark-blue); }
+        .text-gold { color: var(--gold-yellow); font-size: 13px; }
+        .loading-spinner { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 2000; }
+        .spinner { border: 4px solid rgba(255,215,0,0.3); border-top: 4px solid var(--gold-yellow); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 10px; }
+            .user-info { flex-direction: column; gap: 10px; width: 100%; }
+            .mining-title { font-size: 28px; }
+            .claim-amount { font-size: 36px; }
+        }
+        /* Security modal ultra‑compact */
+        .security-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+        .security-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,215,0,0.2); border-radius: 12px; padding: 12px; transition: 0.3s; }
+        .security-card h3 { font-family: 'Orbitron', sans-serif; font-size: 14px; color: var(--gold-yellow); margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
+        .badge-enabled, .badge-disabled { font-size: 10px; padding: 2px 6px; border-radius: 20px; display: inline-block; }
+        .badge-enabled { background: rgba(16, 185, 129, 0.3); color: #10b981; border: 1px solid #10b981; }
+        .badge-disabled { background: rgba(107, 114, 128, 0.3); color: #9ca3af; border: 1px solid #6b7280; }
+        .passkey-item { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.3); border-radius: 6px; padding: 4px 6px; margin-bottom: 6px; font-size: 10px; }
+        .passkey-item span { font-family: monospace; color: var(--light-gray); word-break: break-all; }
+        .delete-passkey { background: var(--danger); border: none; color: white; border-radius: 3px; padding: 2px 6px; font-size: 9px; cursor: pointer; }
+        .security-action-btn { background: rgba(255,215,0,0.2); border: 1px solid var(--gold-yellow); color: var(--light-yellow); cursor: pointer; transition: 0.2s; margin-top: 8px; width: 100%; padding: 4px 6px !important; font-size: 11px !important; border-radius: 4px !important; }
+        .security-action-btn:hover { background: var(--gold-yellow); color: var(--dark-blue); }
+        .passkey-login-group { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
+        /* Iran campaign banner */
+        .iran-campaign { background: linear-gradient(145deg, #ffd966, #ffb347); color: #0d1b3e; padding: 12px 20px; border-radius: 50px; margin: 15px 0 5px 0; display: flex; align-items: center; justify-content: center; gap: 25px; flex-wrap: wrap; font-weight: 700; font-size: 1.2rem; border: 2px solid white; box-shadow: 0 0 20px rgba(255, 215, 0, 0.7); animation: blinkOnce 0.6s ease 1; z-index: 999; position: relative; }
+        @keyframes blinkOnce { 0% { opacity: 0.4; background-color: #fff5b0; transform: scale(0.98); } 50% { opacity: 1; background-color: #ffe484; transform: scale(1.02); box-shadow: 0 0 30px gold; } 100% { opacity: 1; background-color: #ffd966; transform: scale(1); } }
+        .iran-campaign button { background: #0d1b3e; color: #ffd700; border: 2px solid #ffd700; border-radius: 40px; padding: 6px 24px; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: 0.2s; min-width: 90px; }
+        .iran-campaign button:hover { background: #ffd700; color: #0d1b3e; transform: scale(1.05); box-shadow: 0 0 20px gold; }
+        /* Receive modal qr */
+        .qr-container { background: white; padding: 12px; border-radius: 12px; display: inline-block; margin: 10px 0; }
+        .copy-address { display: flex; gap: 6px; align-items: center; background: rgba(255,255,255,0.05); border-radius: 8px; padding: 4px 8px; margin: 8px 0; }
+        .copy-address input { flex: 1; background: transparent; border: none; color: var(--light-yellow); font-family: monospace; font-size: 14px; padding: 4px; }
+        .copy-address button { background: rgba(255,215,0,0.2); border: 1px solid var(--gold-yellow); color: var(--gold-yellow); border-radius: 6px; padding: 4px 8px; cursor: pointer; transition: 0.2s; }
+        .copy-address button:hover { background: var(--gold-yellow); color: var(--dark-blue); }
+    </style>
+</head>
+<body>
+    <div class="loading-spinner" id="loading-spinner" style="display: none;"><div class="spinner"></div></div>
+    <div id="notification" class="notification"></div>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo" id="logo">
+                <img src="https://i.ibb.co/QVG2PN8/QVG2PN8.png" alt="CURRENT COIN Logo">
+                <div class="logo-text">CURRENT COIN</div>
+            </div>
+            <div class="user-info">
+                <div class="exchange-button" id="exchange-btn" title="Exchange Listings">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="balance">Balance: <span class="balance-amount" id="user-balance">0</span> CC</div>
+                <!-- Send & Receive buttons (visible only when logged in AND KYC approved) -->
+                <button id="send-btn" class="action-btn" style="display: none;"><i class="fas fa-paper-plane"></i> Send</button>
+                <button id="receive-btn" class="action-btn" style="display: none;"><i class="fas fa-qrcode"></i> Receive</button>
+                <div class="auth-buttons" id="auth-buttons">
+                    <button id="register-btn"><i class="fas fa-user-plus"></i> Register</button>
+                    <button id="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                </div>
+                <div class="auth-buttons" id="user-menu" style="display: none;">
+                    <button id="kyc-btn"><i class="fas fa-id-card"></i> KYC</button>
+                    <button id="security-btn"><i class="fas fa-shield-alt"></i> Security</button>
+                    <button id="withdraw-btn"><i class="fas fa-money-bill-wave"></i> Withdraw</button>
+                    <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- IRAN CAMPAIGN (hidden by default, shown after login if not answered) -->
+            <div id="iran-campaign" class="iran-campaign" style="display: none;">
+                <span>🇮🇷 Do you love Iran? 🇮🇷</span>
+                <button id="campaign-yes">YES 👍</button>
+                <button id="campaign-no">NO 👎</button>
+            </div>
+
+            <div class="mining-section">
+                <h1 class="mining-title">CURRENT COIN MINING</h1>
+                <p class="mining-subtitle">Click the logo or button to claim your daily 2 CURRENT COINS</p>
+                <div class="claim-box">
+                    <p>Daily Reward</p>
+                    <div class="claim-amount">2 CC</div>
+                    <p>Click below to claim your coins</p>
+                    <img src="https://i.ibb.co/QVG2PN8/QVG2PN8.png" alt="CURRENT COIN Logo" class="large-coin-logo" id="large-logo">
+                    <div class="user-progress">
+                        <div class="stat-label">Your Mining Progress</div>
+                        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                        <div class="stat-value" id="progress-text">0%</div>
+                    </div>
+                    <button class="claim-button" id="claim-button"><i class="fas fa-gem"></i> CLAIM NOW</button>
+                    <div class="timer-container">
+                        <div class="timer-label">Next claim available in:</div>
+                        <div id="countdown-timer">24:00:00</div>
+                    </div>
+                </div>
+
+                <div class="kyc-verification-card" id="kyc-verification-card" style="display: none;">
+                    <div class="kyc-status-badge" id="kyc-status-badge">KYC Not Started</div>
+                    <div id="kyc-status-message" class="kyc-message"></div>
+                    <div id="kyc-countdown-container" style="display: none;">
+                        <div class="kyc-countdown" id="kyc-countdown-timer"></div>
+                        <div class="kyc-message" id="kyc-timer-label">Time remaining to enter code</div>
+                    </div>
+                    <div class="kyc-code-input" id="kyc-code-section">
+                        <input type="text" id="kyc-code" placeholder="Enter KYC Code" maxlength="10">
+                        <button id="verify-kyc-btn">Verify Code</button>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h3>Secure Mining</h3><p>Advanced encryption and secure protocols</p></div>
+                    <div class="feature-card"><div class="feature-icon"><i class="fas fa-bolt"></i></div><h3>Instant Claims</h3><p>Get your coins instantly with zero fees</p></div>
+                    <div class="feature-card"><div class="feature-icon"><i class="fas fa-chart-line"></i></div><h3>Growth Potential</h3><p>Rapidly growing crypto ecosystem</p></div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-box"><div class="stat-label">Your Total Mined</div><div class="stat-value" id="user-mined">0</div></div>
+                    <div class="stat-box"><div class="stat-label">Your Streak</div><div class="stat-value" id="user-streak">0 days</div></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals (existing + new send/receive) -->
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal"> <div class="modal-content"> <span class="close-modal" id="close-register">×</span> <h2 class="modal-title">Register Account</h2> <form id="register-form"> <div class="form-group"><label for="reg-username">Username</label><input type="text" id="reg-username" required><div class="error-message" id="username-error"></div></div> <div class="form-group"><label for="reg-email">Email Address</label><input type="email" id="reg-email" required><div class="error-message" id="email-error"></div></div> <div class="form-group"><label for="reg-phone">Phone Number</label><input type="tel" id="reg-phone" placeholder="10-digit number" required><div class="error-message" id="phone-error"></div></div> <div class="form-group"><label for="reg-password">Password</label><input type="password" id="reg-password" required><div class="error-message" id="password-error"></div></div> <div class="form-group"><label for="reg-confirm">Confirm Password</label><input type="password" id="reg-confirm" required><div class="error-message" id="confirm-error"></div></div> <button type="submit" class="submit-btn"><i class="fas fa-user-plus"></i> Create Account</button> <div class="form-footer">Already have an account? <a href="#" id="show-login">Login here</a></div> </form> </div> </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal"> 
+        <div class="modal-content"> 
+            <span class="close-modal" id="close-login">×</span> 
+            <h2 class="modal-title">Login to Account</h2> 
+            <form id="login-form"> 
+                <div class="form-group"><label for="login-username">Username or Email</label><input type="text" id="login-username" required><div class="error-message" id="login-error"></div></div> 
+                <div class="form-group"><label for="login-password">Password</label><input type="password" id="login-password" required></div> 
+                <button type="submit" class="submit-btn"><i class="fas fa-sign-in-alt"></i> Login</button> 
+            </form>
+            <div class="passkey-login-group">
+                <button class="submit-btn" id="login-passkey-btn" style="background: #4f46e5;"><i class="fas fa-fingerprint"></i> Login with Passkey</button>
+            </div>
+            <div class="form-footer">Don't have an account? <a href="#" id="show-register">Register here</a><br><a href="#" id="show-forgot">Forgot Password?</a></div> 
+        </div> 
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgot-modal" class="modal"> <div class="modal-content"> <span class="close-modal" id="close-forgot">×</span> <h2 class="modal-title">Reset Password</h2> <form id="forgot-form"> <div class="form-group"><label for="forgot-username">Username</label><input type="text" id="forgot-username" required></div> <div class="form-group"><label for="forgot-phone-last4">Last 4 digits of phone</label><input type="text" id="forgot-phone-last4" maxlength="4" required><div class="error-message" id="forgot-error"></div></div> <div class="form-group" id="new-password-group" style="display:none;"><label for="new-password">New Password</label><input type="password" id="new-password"></div> <div class="form-group" id="confirm-new-group" style="display:none;"><label for="confirm-new">Confirm New Password</label><input type="password" id="confirm-new"></div> <button type="submit" class="submit-btn" id="forgot-submit"><i class="fas fa-key"></i> Verify</button> <div class="form-footer"><a href="#" id="show-login-from-forgot">Login here</a></div> </form> </div> </div>
+
+    <!-- 2FA Setup Modal -->
+    <div id="twofa-setup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-twofa-setup">×</span>
+            <h2 class="modal-title">Google Authenticator</h2>
+            <div id="twofa-setup-content"></div>
+        </div>
+    </div>
+
+    <!-- 2FA Verify Modal -->
+    <div id="twofa-verify-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-twofa-verify">×</span>
+            <h2 class="modal-title">Two-Factor Authentication</h2>
+            <p class="text-gold">Enter the 6-digit code from Google Authenticator</p>
+            <div class="twofa-verify-group">
+                <input type="text" id="twofa-verify-code" placeholder="000000" maxlength="6" inputmode="numeric">
+                <button class="submit-btn" id="twofa-verify-submit">Verify</button>
+            </div>
+            <div class="error-message" id="twofa-verify-error"></div>
+        </div>
+    </div>
+
+    <!-- Exchange Listings Modal -->
+    <div id="exchange-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-exchange">×</span>
+            <h2 class="modal-title">Exchange Listings</h2>
+            <div class="exchange-grid">
+                <div class="exchange-item"><img src="https://s2.coinmarketcap.com/static/img/exchanges/64x64/270.png" alt="Binance" class="exchange-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/50/0d1b3e/FFD700?text=BNB';"><span class="exchange-name">Binance</span><span class="exchange-status">Listed</span></div>
+                <div class="exchange-item"><img src="https://s2.coinmarketcap.com/static/img/exchanges/64x64/330.png" alt="Bybit" class="exchange-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/50/0d1b3e/FFD700?text=Bybit';"><span class="exchange-name">Bybit</span><span class="exchange-status">Listed</span></div>
+                <div class="exchange-item"><img src="https://s2.coinmarketcap.com/static/img/exchanges/64x64/311.png" alt="OKX" class="exchange-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/50/0d1b3e/FFD700?text=OKX';"><span class="exchange-name">OKX</span><span class="exchange-status">Listed</span></div>
+                <div class="exchange-item"><img src="https://s2.coinmarketcap.com/static/img/exchanges/64x64/512.png" alt="Bitget" class="exchange-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/50/0d1b3e/FFD700?text=Bitget';"><span class="exchange-name">Bitget</span><span class="exchange-status">Listed</span></div>
+            </div>
+            <p class="text-gold" style="margin-top: 15px;">Current Coin is listed on all major exchanges!</p>
+        </div>
+    </div>
+
+    <!-- Security Modal (combined 2FA & Passkey) -->
+    <div id="security-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-security">×</span>
+            <h2 class="modal-title">Security Settings</h2>
+            <div class="security-grid">
+                <div class="security-card">
+                    <h3><i class="fas fa-google"></i> Google Authenticator</h3>
+                    <div id="twofa-status"></div>
+                    <button class="security-action-btn" id="manage-twofa-btn"><i class="fas fa-cog"></i> Manage 2FA</button>
+                </div>
+                <div class="security-card">
+                    <h3><i class="fas fa-fingerprint"></i> Passkeys</h3>
+                    <div id="passkey-list"></div>
+                    <button class="security-action-btn" id="register-passkey-btn"><i class="fas fa-plus"></i> Register new passkey</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Send Modal -->
+    <div id="send-modal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <span class="close-modal" id="close-send">×</span>
+            <h2 class="modal-title">Send CURRENT COIN</h2>
+            <form id="send-form">
+                <div class="form-group">
+                    <label for="recipient-address">Recipient Address or Username</label>
+                    <input type="text" id="recipient-address" placeholder="cc1... or username" required>
+                </div>
+                <div class="form-group">
+                    <label for="send-amount">Amount (CC)</label>
+                    <input type="number" id="send-amount" min="0.01" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="send-note">Note (optional)</label>
+                    <textarea id="send-note" rows="2" placeholder="memo"></textarea>
+                </div>
+                <div class="form-group" id="send-error" style="color: var(--danger); font-size: 13px; display: none;"></div>
+                <button type="submit" class="submit-btn" style="width: 100%;">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- NEW: Receive Modal -->
+    <div id="receive-modal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <span class="close-modal" id="close-receive">×</span>
+            <h2 class="modal-title">Your Receive Address</h2>
+            <div style="text-align: center;">
+                <div class="qr-container" id="receive-qr"></div>
+                <div class="copy-address">
+                    <input type="text" id="user-address" readonly value="">
+                    <button id="copy-address-btn"><i class="fas fa-copy"></i> Copy</button>
+                </div>
+                <p class="text-gold">Share this address to receive CC</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="copyright">© 2026 CURRENT COIN. All rights reserved.<br><small>✔ Security Hub with 2FA & Passkeys + Send/Receive (KYC required)</small></div>
+            <div class="social-links"><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-telegram"></i></a><a href="#"><i class="fab fa-discord"></i></a><a href="#"><i class="fab fa-github"></i></a></div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // ---------- existing DOM elements ----------
+            const logo = document.getElementById('logo');
+            const largeLogo = document.getElementById('large-logo');
+            const claimButton = document.getElementById('claim-button');
+            const countdownTimer = document.getElementById('countdown-timer');
+            const userBalance = document.getElementById('user-balance');
+            const authButtons = document.getElementById('auth-buttons');
+            const userMenu = document.getElementById('user-menu');
+            const registerBtn = document.getElementById('register-btn');
+            const loginBtn = document.getElementById('login-btn');
+            const logoutBtn = document.getElementById('logout-btn');
+            const kycBtn = document.getElementById('kyc-btn');
+            const registerModal = document.getElementById('register-modal');
+            const loginModal = document.getElementById('login-modal');
+            const forgotModal = document.getElementById('forgot-modal');
+            const closeRegister = document.getElementById('close-register');
+            const closeLogin = document.getElementById('close-login');
+            const closeForgot = document.getElementById('close-forgot');
+            const showLogin = document.getElementById('show-login');
+            const showRegister = document.getElementById('show-register');
+            const showForgot = document.getElementById('show-forgot');
+            const showLoginFromForgot = document.getElementById('show-login-from-forgot');
+            const registerForm = document.getElementById('register-form');
+            const loginForm = document.getElementById('login-form');
+            const forgotForm = document.getElementById('forgot-form');
+            const notification = document.getElementById('notification');
+            const userMinedEl = document.getElementById('user-mined');
+            const userStreakEl = document.getElementById('user-streak');
+            const loadingSpinner = document.getElementById('loading-spinner');
+            const progressFill = document.getElementById('progress-fill');
+            const progressText = document.getElementById('progress-text');
+            const kycVerificationCard = document.getElementById('kyc-verification-card');
+            const kycStatusBadge = document.getElementById('kyc-status-badge');
+            const kycStatusMessage = document.getElementById('kyc-status-message');
+            const kycCountdownContainer = document.getElementById('kyc-countdown-container');
+            const kycCountdownTimer = document.getElementById('kyc-countdown-timer');
+            const kycCodeSection = document.getElementById('kyc-code-section');
+            const kycCodeInput = document.getElementById('kyc-code');
+            const verifyKycBtn = document.getElementById('verify-kyc-btn');
+            const withdrawBtn = document.getElementById('withdraw-btn');
+            const twofaSetupModal = document.getElementById('twofa-setup-modal');
+            const closeTwofaSetup = document.getElementById('close-twofa-setup');
+            const twofaVerifyModal = document.getElementById('twofa-verify-modal');
+            const closeTwofaVerify = document.getElementById('close-twofa-verify');
+            const twofaVerifySubmit = document.getElementById('twofa-verify-submit');
+            const twofaVerifyCode = document.getElementById('twofa-verify-code');
+            const twofaVerifyError = document.getElementById('twofa-verify-error');
+            const exchangeBtn = document.getElementById('exchange-btn');
+            const exchangeModal = document.getElementById('exchange-modal');
+            const closeExchange = document.getElementById('close-exchange');
+            const securityBtn = document.getElementById('security-btn');
+            const securityModal = document.getElementById('security-modal');
+            const closeSecurity = document.getElementById('close-security');
+            const manageTwofaBtn = document.getElementById('manage-twofa-btn');
+            const registerPasskeyBtn = document.getElementById('register-passkey-btn');
+            const twofaStatusDiv = document.getElementById('twofa-status');
+            const passkeyListDiv = document.getElementById('passkey-list');
+            const loginPasskeyBtn = document.getElementById('login-passkey-btn');
+
+            // ---------- new elements for send/receive ----------
+            const sendBtn = document.getElementById('send-btn');
+            const receiveBtn = document.getElementById('receive-btn');
+            const sendModal = document.getElementById('send-modal');
+            const receiveModal = document.getElementById('receive-modal');
+            const closeSend = document.getElementById('close-send');
+            const closeReceive = document.getElementById('close-receive');
+            const sendForm = document.getElementById('send-form');
+            const recipientAddress = document.getElementById('recipient-address');
+            const sendAmount = document.getElementById('send-amount');
+            const sendNote = document.getElementById('send-note');
+            const sendError = document.getElementById('send-error');
+            const userAddressInput = document.getElementById('user-address');
+            const copyAddressBtn = document.getElementById('copy-address-btn');
+            const receiveQr = document.getElementById('receive-qr');
+
+            // ---------- campaign elements ----------
+            const iranCampaign = document.getElementById('iran-campaign');
+            const campaignYes = document.getElementById('campaign-yes');
+            const campaignNo = document.getElementById('campaign-no');
+
+            let currentUser = null;
+            let countdownInterval = null;
+            let kycInterval = null;
+            let pending2FAUser = null;
+            const KYC_CODE_EXPIRY_MS = 7 * 24 * 60 * 60 * 1000;
+
+            // WebAuthn: passkey store
+            function getPasskeyStore() {
+                return JSON.parse(localStorage.getItem('passkey_credentials')) || {};
+            }
+            function savePasskeyStore(store) {
+                localStorage.setItem('passkey_credentials', JSON.stringify(store));
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                initializeApp();
+                showLoading(false);
+            });
+
+            function showLoading(show) {
+                if(loadingSpinner) loadingSpinner.style.display = show ? 'flex' : 'none';
+            }
+
+            function initializeApp() {
+                // Migrate all existing users to have an address
+                migrateUsersWithAddress();
+
+                const loggedInUser = localStorage.getItem('currentUser');
+                if (loggedInUser) {
+                    showLoading(true);
+                    setTimeout(() => {
+                        currentUser = JSON.parse(loggedInUser);
+                        // Ensure user has an address (for old accounts) – should already be done by migration, but safe
+                        ensureUserHasAddress(currentUser);
+                        updateUIForLoggedInUser();
+                        startCountdown();
+                        updateProgressBar();
+                        updateKYCUI();
+                        if (currentUser && !currentUser.iranCampaignDone) {
+                            showCampaign();
+                        }
+                        showLoading(false);
+                    }, 1000);
+                }
+                setupEventListeners();
+            }
+
+            // Generate a unique address for a user
+            function generateAddress(username) {
+                const users = getUsers();
+                let address;
+                do {
+                    const randomPart = Math.random().toString(36).substring(2, 10) + Math.random().toString(36).substring(2, 10);
+                    address = `cc1${randomPart}`.substring(0, 16); // e.g., cc1a3f8d2b9e
+                } while (Object.values(users).some(u => u.address === address));
+                return address;
+            }
+
+            // Ensure a single user has an address (and save)
+            function ensureUserHasAddress(user) {
+                if (!user.address) {
+                    user.address = generateAddress(user.username);
+                    updateUserInStorage(user);
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                }
+            }
+
+            // Add addresses to all existing users in storage (runs once on load)
+            function migrateUsersWithAddress() {
+                const users = getUsers();
+                let modified = false;
+                Object.values(users).forEach(user => {
+                    if (!user.address) {
+                        user.address = generateAddress(user.username);
+                        modified = true;
+                    }
+                });
+                if (modified) {
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+            }
+
+            // Helper to check if current user is KYC approved
+            function isKycApproved() {
+                return currentUser && currentUser.kycStatus === 'approved';
+            }
+
+            // Show/hide send/receive buttons based on KYC status
+            function updateSendReceiveButtons() {
+                if (currentUser && isKycApproved()) {
+                    sendBtn.style.display = 'flex';
+                    receiveBtn.style.display = 'flex';
+                } else {
+                    sendBtn.style.display = 'none';
+                    receiveBtn.style.display = 'none';
+                }
+            }
+
+            function setupEventListeners() {
+                logo.addEventListener('click', handleClaim);
+                largeLogo.addEventListener('click', handleClaim);
+                claimButton.addEventListener('click', handleClaim);
+                registerBtn.addEventListener('click', () => openModal(registerModal));
+                loginBtn.addEventListener('click', () => openModal(loginModal));
+                logoutBtn.addEventListener('click', handleLogout);
+                kycBtn.addEventListener('click', handleKYC);
+                closeRegister.addEventListener('click', () => closeModal(registerModal));
+                closeLogin.addEventListener('click', () => closeModal(loginModal));
+                closeForgot.addEventListener('click', () => closeModal(forgotModal));
+                showLogin.addEventListener('click', (e) => { e.preventDefault(); closeModal(registerModal); openModal(loginModal); });
+                showRegister.addEventListener('click', (e) => { e.preventDefault(); closeModal(loginModal); openModal(registerModal); });
+                showForgot.addEventListener('click', (e) => { e.preventDefault(); closeModal(loginModal); openModal(forgotModal); });
+                showLoginFromForgot.addEventListener('click', (e) => { e.preventDefault(); closeModal(forgotModal); openModal(loginModal); });
+                registerForm.addEventListener('submit', handleRegister);
+                loginForm.addEventListener('submit', handleLogin);
+                forgotForm.addEventListener('submit', handleForgotPassword);
+                verifyKycBtn.addEventListener('click', handleKycCodeVerification);
+                window.addEventListener('click', (e) => {
+                    if (e.target === registerModal) closeModal(registerModal);
+                    if (e.target === loginModal) closeModal(loginModal);
+                    if (e.target === forgotModal) closeModal(forgotModal);
+                    if (e.target === twofaSetupModal) closeModal(twofaSetupModal);
+                    if (e.target === twofaVerifyModal) closeModal(twofaVerifyModal);
+                    if (e.target === exchangeModal) closeModal(exchangeModal);
+                    if (e.target === securityModal) closeModal(securityModal);
+                    if (e.target === sendModal) closeModal(sendModal);
+                    if (e.target === receiveModal) closeModal(receiveModal);
+                });
+
+                closeTwofaSetup.addEventListener('click', () => closeModal(twofaSetupModal));
+                closeTwofaVerify.addEventListener('click', () => closeModal(twofaVerifyModal));
+                twofaVerifySubmit.addEventListener('click', verifyTwoFACode);
+
+                if (withdrawBtn) {
+                    withdrawBtn.addEventListener('click', () => {
+                        showNotification('Please withdraw soon 🔜', 'info');
+                    });
+                }
+
+                exchangeBtn.addEventListener('click', () => openModal(exchangeModal));
+                closeExchange.addEventListener('click', () => closeModal(exchangeModal));
+
+                securityBtn.addEventListener('click', openSecurityModal);
+                closeSecurity.addEventListener('click', () => closeModal(securityModal));
+                manageTwofaBtn.addEventListener('click', () => {
+                    closeModal(securityModal);
+                    openTwoFASetup();
+                });
+                registerPasskeyBtn.addEventListener('click', registerPasskey);
+                loginPasskeyBtn.addEventListener('click', loginWithPasskey);
+
+                // Send/Receive event listeners
+                sendBtn.addEventListener('click', openSendModal);
+                receiveBtn.addEventListener('click', openReceiveModal);
+                closeSend.addEventListener('click', () => closeModal(sendModal));
+                closeReceive.addEventListener('click', () => closeModal(receiveModal));
+                sendForm.addEventListener('submit', handleSend);
+                copyAddressBtn.addEventListener('click', copyAddressToClipboard);
+
+                // Campaign buttons
+                if (campaignYes) {
+                    campaignYes.addEventListener('click', function() {
+                        if (currentUser) {
+                            currentUser.balance = (currentUser.balance || 0) + 1000;
+                            currentUser.iranCampaignDone = true;
+                            updateUserInStorage(currentUser);
+                            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                            userBalance.textContent = currentUser.balance;
+                            showNotification('❤️ You received 1000 CC for loving Iran!', 'success');
+                            iranCampaign.style.display = 'none';
+                        } else {
+                            showNotification('Please login first to claim your 1000 CC', 'error');
+                        }
+                    });
+                }
+                if (campaignNo) {
+                    campaignNo.addEventListener('click', function() {
+                        if (currentUser) {
+                            currentUser.iranCampaignDone = true;
+                            updateUserInStorage(currentUser);
+                            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        }
+                        iranCampaign.style.display = 'none';
+                        showNotification('Campaign closed', 'info');
+                    });
+                }
+            }
+
+            function showCampaign() {
+                if (currentUser && !currentUser.iranCampaignDone) {
+                    iranCampaign.style.display = 'flex';
+                } else {
+                    iranCampaign.style.display = 'none';
+                }
+            }
+
+            function hideCampaign() {
+                iranCampaign.style.display = 'none';
+            }
+
+            function openModal(modal) { modal.style.display = 'flex'; }
+            function closeModal(modal) { modal.style.display = 'none'; if(modal===registerModal) registerForm.reset(); if(modal===loginModal) loginForm.reset(); if(modal===forgotModal) { forgotForm.reset(); document.getElementById('new-password-group').style.display='none'; document.getElementById('confirm-new-group').style.display='none'; document.getElementById('forgot-submit').textContent='Verify'; } }
+
+            function showNotification(message, type = 'success') {
+                notification.textContent = message;
+                notification.className = `notification ${type} show`;
+                setTimeout(() => notification.classList.remove('show'), 5000);
+            }
+
+            // ---------- Send/Receive functions (KYC protected) ----------
+            function openSendModal() {
+                if (!currentUser) { showNotification('Please login first', 'error'); return; }
+                if (!isKycApproved()) {
+                    showNotification('KYC approval required to send coins', 'error');
+                    return;
+                }
+                sendForm.reset();
+                sendError.style.display = 'none';
+                openModal(sendModal);
+            }
+
+            function openReceiveModal() {
+                if (!currentUser) { showNotification('Please login first', 'error'); return; }
+                if (!isKycApproved()) {
+                    showNotification('KYC approval required to receive coins', 'error');
+                    return;
+                }
+                // Generate QR code with address
+                const address = currentUser.address;
+                userAddressInput.value = address;
+                // Generate QR using qrcode-generator
+                const qr = qrcode(0, 'M');
+                qr.addData(address);
+                qr.make();
+                const qrDataUrl = qr.createDataURL(4, 0);
+                receiveQr.innerHTML = `<img src="${qrDataUrl}" alt="QR Code" style="width:160px; height:160px;">`;
+                openModal(receiveModal);
+            }
+
+            function copyAddressToClipboard() {
+                userAddressInput.select();
+                document.execCommand('copy');
+                showNotification('Address copied to clipboard', 'success');
+            }
+
+            function handleSend(e) {
+                e.preventDefault();
+                if (!currentUser) { showNotification('Please login first', 'error'); closeModal(sendModal); return; }
+                if (!isKycApproved()) {
+                    showNotification('KYC approval required to send coins', 'error');
+                    closeModal(sendModal);
+                    return;
+                }
+                const recipientAddr = recipientAddress.value.trim();
+                const amount = parseFloat(sendAmount.value);
+                if (isNaN(amount) || amount <= 0) {
+                    sendError.textContent = 'Please enter a valid amount';
+                    sendError.style.display = 'block';
+                    return;
+                }
+                if (amount > currentUser.balance) {
+                    sendError.textContent = 'Insufficient balance';
+                    sendError.style.display = 'block';
+                    return;
+                }
+                const users = getUsers();
+                
+                // ----- ROBUST RECIPIENT LOOKUP -----
+                // 1. Try exact address match
+                let recipient = Object.values(users).find(u => u.address === recipientAddr);
+                
+                // 2. If not, try exact username key
+                if (!recipient) {
+                    recipient = users[recipientAddr];
+                }
+                
+                // 3. If still not, try case‑insensitive username match
+                if (!recipient) {
+                    const lowerInput = recipientAddr.toLowerCase();
+                    recipient = Object.values(users).find(u => u.username.toLowerCase() === lowerInput);
+                }
+                
+                // 4. Final attempt: try address after trimming extra spaces (just in case)
+                if (!recipient) {
+                    const trimmedAddr = recipientAddr.replace(/\s+/g, ''); // remove all spaces
+                    recipient = Object.values(users).find(u => u.address === trimmedAddr);
+                }
+
+                // If still nothing, show helpful error with available usernames (for debugging)
+                if (!recipient) {
+                    const usernames = Object.values(users).map(u => u.username).join(', ');
+                    console.error('Recipient not found. Existing users:', usernames);
+                    sendError.textContent = `Recipient "${recipientAddr}" not found. Check spelling or use their cc1... address.`;
+                    sendError.style.display = 'block';
+                    return;
+                }
+                
+                if (recipient.username === currentUser.username) {
+                    sendError.textContent = 'You cannot send to yourself';
+                    sendError.style.display = 'block';
+                    return;
+                }
+
+                // Perform transfer
+                currentUser.balance -= amount;
+                recipient.balance = (recipient.balance || 0) + amount;
+
+                // Save both users
+                updateUserInStorage(currentUser);
+                updateUserInStorage(recipient);
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+                // Update UI
+                userBalance.textContent = currentUser.balance;
+                showNotification(`Sent ${amount} CC to ${recipient.username}`, 'success');
+                closeModal(sendModal);
+            }
+
+            // passkey functions (stubs, same as before)
+            async function registerPasskey() {
+                if (!currentUser) { showNotification('Please login first','error'); return; }
+                if (!window.PublicKeyCredential) { showNotification('WebAuthn not supported','error'); return; }
+                try {
+                    const challenge = new Uint8Array(16);
+                    window.crypto.getRandomValues(challenge);
+                    const publicKey = {
+                        challenge: challenge,
+                        rp: { name: "Current Coin", id: window.location.hostname || "localhost" },
+                        user: { id: new TextEncoder().encode(currentUser.username), name: currentUser.username, displayName: currentUser.username },
+                        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+                        authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
+                        timeout: 60000, attestation: "none"
+                    };
+                    const credential = await navigator.credentials.create({ publicKey });
+                    const credentialId = btoa(String.fromCharCode(...new Uint8Array(credential.rawId))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+                    let passkeyStore = getPasskeyStore();
+                    passkeyStore[credentialId] = currentUser.username;
+                    savePasskeyStore(passkeyStore);
+                    if (!currentUser.passkeyIds) currentUser.passkeyIds = [];
+                    currentUser.passkeyIds.push(credentialId);
+                    updateUserInStorage(currentUser);
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showNotification('Passkey registered','success');
+                    if (securityModal.style.display === 'flex') updateSecurityModal();
+                } catch (err) { showNotification('Passkey failed: '+err.message,'error'); }
+            }
+
+            async function loginWithPasskey() {
+                if (!window.PublicKeyCredential) { showNotification('WebAuthn not supported','error'); return; }
+                try {
+                    const challenge = new Uint8Array(16);
+                    window.crypto.getRandomValues(challenge);
+                    const publicKey = { challenge, rpId: window.location.hostname || "localhost", userVerification: "required", timeout: 60000 };
+                    const assertion = await navigator.credentials.get({ publicKey });
+                    const credentialId = btoa(String.fromCharCode(...new Uint8Array(assertion.rawId))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+                    const passkeyStore = getPasskeyStore();
+                    const username = passkeyStore[credentialId];
+                    if (!username) { showNotification('Passkey not recognized','error'); return; }
+                    const users = getUsers();
+                    const user = users[username];
+                    if (!user) { showNotification('User not found','error'); return; }
+                    // Ensure user has address (migration already done, but just in case)
+                    ensureUserHasAddress(user);
+                    if (user.twoFactorEnabled) {
+                        pending2FAUser = user;
+                        closeModal(loginModal);
+                        openModal(twofaVerifyModal);
+                        twofaVerifyCode.value = '';
+                        twofaVerifyError.style.display = 'none';
+                    } else {
+                        currentUser = { ...user };
+                        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        updateUIForLoggedInUser();
+                        startCountdown(); updateProgressBar(); updateKYCUI();
+                        closeModal(loginModal);
+                        showNotification(`Welcome back, ${currentUser.username}!`,'success');
+                        showCampaign();
+                    }
+                } catch (err) { showNotification('Passkey login failed: '+err.message,'error'); }
+            }
+
+            function deletePasskey(credentialId) {
+                if (!currentUser) return;
+                let passkeyStore = getPasskeyStore();
+                delete passkeyStore[credentialId];
+                savePasskeyStore(passkeyStore);
+                currentUser.passkeyIds = (currentUser.passkeyIds || []).filter(id => id !== credentialId);
+                updateUserInStorage(currentUser);
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showNotification('Passkey deleted','info');
+                if (securityModal.style.display === 'flex') updateSecurityModal();
+            }
+
+            function handleClaim() {
+                if (!currentUser) { showNotification('Please login to claim coins','error'); openModal(loginModal); return; }
+                const now = Date.now();
+                const lastClaim = currentUser.lastClaim || 0;
+                if (now - lastClaim < 86400000) { showNotification('You can only claim once every 24 hours','error'); return; }
+                currentUser.balance += 2;
+                currentUser.totalMined = (currentUser.totalMined || 0) + 2;
+                currentUser.lastClaim = now;
+                const lastClaimDate = lastClaim ? new Date(lastClaim).toDateString() : null;
+                const today = new Date().toDateString();
+                const yesterday = new Date(Date.now()-86400000).toDateString();
+                if (!lastClaimDate || lastClaimDate === yesterday) currentUser.streak = (currentUser.streak || 0) + 1;
+                else if (lastClaimDate !== today) currentUser.streak = 1;
+                updateUserInStorage(currentUser);
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                userBalance.textContent = currentUser.balance;
+                userMinedEl.textContent = currentUser.totalMined;
+                userStreakEl.textContent = `${currentUser.streak || 0} days`;
+                claimButton.disabled = true;
+                updateProgressBar(); 
+                startCountdown();
+                largeLogo.style.transform = 'scale(1.2) rotate(360deg)';
+                setTimeout(() => largeLogo.style.transform = 'scale(1) rotate(0deg)', 500);
+                showNotification(`Claimed 2 CC! Streak: ${currentUser.streak} days`,'success');
+            }
+
+            function startCountdown() {
+                if (countdownInterval) clearInterval(countdownInterval);
+                const lastClaim = currentUser?.lastClaim || 0;
+                const nextClaimTime = lastClaim + 86400000;
+                const now = Date.now();
+                if (now >= nextClaimTime) { countdownTimer.textContent = '00:00:00'; claimButton.disabled = false; return; }
+                claimButton.disabled = true;
+                updateCountdownDisplay(nextClaimTime - now);
+                countdownInterval = setInterval(() => {
+                    const timeLeft = nextClaimTime - Date.now();
+                    if (timeLeft <= 0) {
+                        clearInterval(countdownInterval);
+                        countdownTimer.textContent = '00:00:00';
+                        claimButton.disabled = false;
+                        showNotification('You can now claim your daily coins!','success');
+                    } else updateCountdownDisplay(timeLeft);
+                }, 1000);
+            }
+
+            function updateCountdownDisplay(ms) {
+                const h = Math.floor(ms/3600000);
+                const m = Math.floor((ms%3600000)/60000);
+                const s = Math.floor((ms%60000)/1000);
+                countdownTimer.textContent = `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+            }
+
+            function updateProgressBar() {
+                if (!currentUser) { progressFill.style.width='0%'; progressText.textContent='0%'; return; }
+                const p = Math.min(100, Math.floor((currentUser.totalMined||0)/100*100));
+                progressFill.style.width = p+'%'; progressText.textContent = p+'%';
+            }
+
+            function getUsers() { return JSON.parse(localStorage.getItem('users')) || {}; }
+            function updateUserInStorage(updatedUser) {
+                const users = getUsers();
+                users[updatedUser.username] = updatedUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            function handleRegister(e) {
+                e.preventDefault();
+                const username = document.getElementById('reg-username').value.trim();
+                const email = document.getElementById('reg-email').value.trim();
+                const phone = document.getElementById('reg-phone').value.trim();
+                const password = document.getElementById('reg-password').value;
+                const confirm = document.getElementById('reg-confirm').value;
+                let ok = true;
+                if (username.length<3) { showError('username-error','At least 3 characters'); ok=false; } else hideError('username-error');
+                if (!email.includes('@')||!email.includes('.')) { showError('email-error','Valid email required'); ok=false; } else hideError('email-error');
+                if (!/^\d{10}$/.test(phone)) { showError('phone-error','10 digits'); ok=false; } else hideError('phone-error');
+                if (password.length<6) { showError('password-error','Min 6 characters'); ok=false; } else hideError('password-error');
+                if (password!==confirm) { showError('confirm-error','Passwords do not match'); ok=false; } else hideError('confirm-error');
+                if (!ok) return;
+                const users = getUsers();
+                if (users[username]) { showError('username-error','Username exists'); return; }
+                // Generate unique address for new user
+                const address = generateAddress(username);
+                users[username] = { username, email, phone, password, balance:0, totalMined:0, streak:0, lastClaim:null, kycStatus:'none', registered:new Date().toISOString(), address };
+                localStorage.setItem('users', JSON.stringify(users));
+                showNotification('Registration successful! Please login.','success');
+                closeModal(registerModal); openModal(loginModal);
+            }
+
+            function handleLogin(e) {
+                e.preventDefault();
+                const username = document.getElementById('login-username').value.trim();
+                const password = document.getElementById('login-password').value;
+                const users = getUsers();
+                let foundUser = null;
+                for (let key in users) {
+                    if (users[key].username === username || users[key].email === username) {
+                        if (users[key].password === password) { foundUser = users[key]; break; }
+                    }
+                }
+                if (foundUser) {
+                    // Ensure address exists (migration already done, but just in case)
+                    ensureUserHasAddress(foundUser);
+                    if (foundUser.twoFactorEnabled) {
+                        pending2FAUser = foundUser;
+                        closeModal(loginModal);
+                        openModal(twofaVerifyModal);
+                        twofaVerifyCode.value = '';
+                        twofaVerifyError.style.display = 'none';
+                    } else {
+                        currentUser = { ...foundUser };
+                        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        updateUIForLoggedInUser();
+                        startCountdown(); updateProgressBar(); updateKYCUI();
+                        closeModal(loginModal);
+                        showNotification(`Welcome back, ${currentUser.username}!`,'success');
+                        showCampaign();
+                    }
+                } else {
+                    showError('login-error','Invalid username/email or password');
+                }
+            }
+
+            function handleLogout() {
+                currentUser = null; localStorage.removeItem('currentUser');
+                authButtons.style.display = 'flex'; userMenu.style.display = 'none';
+                sendBtn.style.display = 'none'; receiveBtn.style.display = 'none';
+                userBalance.textContent = '0'; countdownTimer.textContent = '24:00:00';
+                claimButton.disabled = false; kycVerificationCard.style.display = 'none';
+                userMinedEl.textContent = '0'; userStreakEl.textContent = '0 days';
+                updateProgressBar();
+                if (kycInterval) clearInterval(kycInterval);
+                if (countdownInterval) clearInterval(countdownInterval);
+                hideCampaign();
+                showNotification('Logged out','success');
+            }
+
+            function handleForgotPassword(e) {
+                e.preventDefault();
+                const username = document.getElementById('forgot-username').value.trim();
+                const last4 = document.getElementById('forgot-phone-last4').value.trim();
+                const newPassGroup = document.getElementById('new-password-group');
+                const confirmGroup = document.getElementById('confirm-new-group');
+                const forgotSubmit = document.getElementById('forgot-submit');
+                if (forgotSubmit.textContent === 'Verify') {
+                    const users = getUsers();
+                    const user = users[username];
+                    if (user && user.phone.slice(-4) === last4) {
+                        newPassGroup.style.display = 'block'; confirmGroup.style.display = 'block';
+                        forgotSubmit.textContent = 'Reset Password';
+                        document.getElementById('forgot-error').style.display = 'none';
+                    } else showError('forgot-error','Username or phone does not match');
+                } else {
+                    const newPass = document.getElementById('new-password').value;
+                    const confirmNew = document.getElementById('confirm-new').value;
+                    if (newPass.length<6) { showError('forgot-error','Min 6 characters'); return; }
+                    if (newPass!==confirmNew) { showError('forgot-error','Passwords do not match'); return; }
+                    const users = getUsers();
+                    if (users[username]) {
+                        users[username].password = newPass;
+                        localStorage.setItem('users', JSON.stringify(users));
+                        showNotification('Password reset successful!','success');
+                        closeModal(forgotModal);
+                    } else showError('forgot-error','User not found');
+                }
+            }
+
+            function updateUIForLoggedInUser() {
+                authButtons.style.display = 'none'; userMenu.style.display = 'flex';
+                // Send/Receive buttons shown only if KYC approved
+                updateSendReceiveButtons();
+                userBalance.textContent = currentUser.balance;
+                userMinedEl.textContent = currentUser.totalMined || 0;
+                userStreakEl.textContent = `${currentUser.streak || 0} days`;
+                kycVerificationCard.style.display = 'block';
+            }
+
+            function handleKYC() {
+                if (!currentUser) { showNotification('Please login','error'); openModal(loginModal); return; }
+                if (currentUser.kycStatus==='approved'||currentUser.kycStatus==='rejected') { showNotification(`KYC already ${currentUser.kycStatus}`,'info'); return; }
+                window.open('https://docs.google.com/forms/d/e/1FAIpQLSfBoC_k9nIqgGR8m2Z8isNLmACgYZkB70WJYpi_LdczRPRKGA/viewform?usp=dialog','_blank');
+                currentUser.kycStatus='pending'; currentUser.kycExpiry=Date.now()+KYC_CODE_EXPIRY_MS;
+                updateUserInStorage(currentUser); localStorage.setItem('currentUser',JSON.stringify(currentUser));
+                updateKYCUI(); showNotification('KYC started. Code sent.','success');
+            }
+
+            function handleKycCodeVerification() {
+                if (!currentUser || currentUser.kycStatus!=='pending') { showNotification('No pending KYC','error'); return; }
+                const code = kycCodeInput.value.trim();
+                if (code==='0852') {
+                    currentUser.kycStatus='approved'; delete currentUser.kycExpiry;
+                    updateUserInStorage(currentUser); localStorage.setItem('currentUser',JSON.stringify(currentUser));
+                    updateKYCUI(); 
+                    // After KYC approval, show send/receive buttons
+                    updateSendReceiveButtons();
+                    showNotification('✅ KYC Approved! You can now send and receive coins.', 'success'); 
+                    kycCodeInput.value='';
+                } else showNotification('Invalid code','error');
+            }
+
+            function updateKYCUI() {
+                if (!currentUser) { kycVerificationCard.style.display='none'; return; }
+                kycVerificationCard.style.display='block';
+                const status = currentUser.kycStatus || 'none';
+                const expiry = currentUser.kycExpiry || 0;
+                const now = Date.now();
+                if (kycInterval) clearInterval(kycInterval);
+                kycBtn.classList.remove('kyc-approved','kyc-rejected','kyc-pending');
+                if (status==='approved') { 
+                    kycBtn.classList.add('kyc-approved'); 
+                    kycBtn.innerHTML='<i class="fas fa-check-circle"></i> KYC Approved ✅'; 
+                    // Ensure send/receive buttons are visible
+                    updateSendReceiveButtons();
+                }
+                else if (status==='rejected') { kycBtn.classList.add('kyc-rejected'); kycBtn.innerHTML='<i class="fas fa-times-circle"></i> KYC Rejected ❌'; updateSendReceiveButtons(); }
+                else if (status==='pending') { kycBtn.classList.add('kyc-pending'); kycBtn.innerHTML='<i class="fas fa-hourglass-half"></i> KYC Pending'; updateSendReceiveButtons(); }
+                else { kycBtn.innerHTML='<i class="fas fa-id-card"></i> KYC'; updateSendReceiveButtons(); }
+
+                if (status==='pending') {
+                    if (now>=expiry) { currentUser.kycStatus='rejected'; delete currentUser.kycExpiry; updateUserInStorage(currentUser); localStorage.setItem('currentUser',JSON.stringify(currentUser)); updateKYCUI(); return; }
+                    kycStatusBadge.className='kyc-status-badge kyc-status-pending'; kycStatusBadge.textContent='KYC PENDING ⏳';
+                    kycStatusMessage.textContent='Enter the code sent to your phone/email.'; kycStatusMessage.style.display='block';
+                    kycCountdownContainer.style.display='block'; kycCodeSection.style.display='flex';
+                    kycInterval = setInterval(() => {
+                        const left = expiry-Date.now();
+                        if (left<=0) { clearInterval(kycInterval); currentUser.kycStatus='rejected'; delete currentUser.kycExpiry; updateUserInStorage(currentUser); localStorage.setItem('currentUser',JSON.stringify(currentUser)); updateKYCUI(); }
+                        else {
+                            const d=Math.floor(left/86400000); const h=Math.floor((left%86400000)/3600000); const m=Math.floor((left%3600000)/60000); const s=Math.floor((left%60000)/1000);
+                            kycCountdownTimer.textContent = d>0 ? `${d}d ${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}` : `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+                        }
+                    },1000);
+                } else if (status==='approved') {
+                    kycStatusBadge.className='kyc-status-badge kyc-status-approved'; kycStatusBadge.textContent='KYC APPROVED ✅';
+                    kycStatusMessage.textContent='Your KYC has been approved. Thank you!'; kycStatusMessage.style.display='block';
+                    kycCountdownContainer.style.display='none'; kycCodeSection.style.display='none';
+                } else if (status==='rejected') {
+                    kycStatusBadge.className='kyc-status-badge kyc-status-rejected'; kycStatusBadge.textContent='KYC REJECTED ❌';
+                    kycStatusMessage.textContent='Rejected. Contact support.'; kycStatusMessage.style.display='block';
+                    kycCountdownContainer.style.display='none'; kycCodeSection.style.display='none';
+                } else {
+                    kycStatusBadge.className='kyc-status-badge kyc-status-none'; kycStatusBadge.textContent='KYC NOT STARTED';
+                    kycStatusMessage.textContent='Complete the form and enter code.'; kycStatusMessage.style.display='block';
+                    kycCountdownContainer.style.display='none'; kycCodeSection.style.display='flex';
+                }
+            }
+
+            function openSecurityModal() {
+                if (!currentUser) { showNotification('Please login first','error'); return; }
+                updateSecurityModal();
+                openModal(securityModal);
+            }
+
+            function updateSecurityModal() {
+                if (!currentUser) return;
+                const twofaEnabled = currentUser.twoFactorEnabled;
+                twofaStatusDiv.innerHTML = twofaEnabled ? '<span class="badge-enabled"><i class="fas fa-check-circle"></i> Enabled</span>' : '<span class="badge-disabled"><i class="fas fa-times-circle"></i> Disabled</span>';
+                const passkeyIds = currentUser.passkeyIds || [];
+                if (passkeyIds.length === 0) {
+                    passkeyListDiv.innerHTML = '<p class="text-gold">No passkeys registered.</p>';
+                } else {
+                    let html = '';
+                    passkeyIds.forEach(id => {
+                        const shortId = id.substring(0, 8) + '…';
+                        html += `<div class="passkey-item"><span title="${id}">${shortId}</span><button class="delete-passkey" data-id="${id}"><i class="fas fa-trash"></i></button></div>`;
+                    });
+                    passkeyListDiv.innerHTML = html;
+                    document.querySelectorAll('.delete-passkey').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            const id = btn.getAttribute('data-id');
+                            deletePasskey(id);
+                        });
+                    });
+                }
+            }
+
+            function openTwoFASetup() {
+                if (!currentUser) { showNotification('Please login first','error'); return; }
+                const secret = currentUser.twoFactorSecret || generateSecret();
+                if (!currentUser.twoFactorSecret) {
+                    currentUser.twoFactorSecret = secret;
+                    updateUserInStorage(currentUser);
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                }
+                renderTwoFASetupModal(secret);
+                openModal(twofaSetupModal);
+            }
+
+            function generateSecret() {
+                let secretObj = new OTPAuth.Secret({ size: 20 });
+                return secretObj.base32;
+            }
+
+            function renderTwoFASetupModal(secretBase32) {
+                const container = document.getElementById('twofa-setup-content');
+                if (!currentUser) return;
+                const username = currentUser.username;
+                const issuer = 'CurrentCoin';
+                let totp = new OTPAuth.TOTP({
+                    issuer: issuer,
+                    label: username,
+                    secret: OTPAuth.Secret.fromBase32(secretBase32),
+                    digits: 6,
+                    period: 30
+                });
+                const uri = totp.toString();
+                let qr = qrcode(0, 'M');
+                qr.addData(uri);
+                qr.make();
+                let qrDataUrl = qr.createDataURL(4, 0);
+
+                if (currentUser.twoFactorEnabled) {
+                    container.innerHTML = `
+                        <p class="text-gold">2FA is already enabled</p>
+                        <p>To disable, enter a current code:</p>
+                        <div class="twofa-verify-group">
+                            <input type="text" id="twofa-disable-code" placeholder="000000" maxlength="6">
+                            <button class="btn-sm" id="twofa-disable-submit">Disable 2FA</button>
+                        </div>
+                        <div class="error-message" id="twofa-disable-error"></div>
+                    `;
+                    document.getElementById('twofa-disable-submit').addEventListener('click', () => {
+                        const code = document.getElementById('twofa-disable-code').value;
+                        if (verifyTOTP(currentUser.twoFactorSecret, code)) {
+                            delete currentUser.twoFactorSecret;
+                            delete currentUser.twoFactorEnabled;
+                            updateUserInStorage(currentUser);
+                            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                            showNotification('2FA disabled','success');
+                            closeModal(twofaSetupModal);
+                        } else {
+                            document.getElementById('twofa-disable-error').textContent = 'Invalid code';
+                            document.getElementById('twofa-disable-error').style.display = 'block';
+                        }
+                    });
+                } else {
+                    container.innerHTML = `
+                        <p class="text-gold">Scan with Google Authenticator</p>
+                        <div class="twofa-qr-container"><img src="${qrDataUrl}" alt="QR Code"></div>
+                        <p class="text-gold">Or enter key manually:</p>
+                        <div class="twofa-secret-text">${secretBase32.match(/.{1,4}/g).join(' ')}</div>
+                        <p>After scanning, enter the current 6-digit code:</p>
+                        <div class="twofa-verify-group">
+                            <input type="text" id="twofa-enable-code" placeholder="000000" maxlength="6">
+                            <button class="submit-btn" id="twofa-enable-submit">Enable 2FA</button>
+                        </div>
+                        <div class="error-message" id="twofa-enable-error"></div>
+                    `;
+                    document.getElementById('twofa-enable-submit').addEventListener('click', () => {
+                        const code = document.getElementById('twofa-enable-code').value;
+                        if (verifyTOTP(secretBase32, code)) {
+                            currentUser.twoFactorEnabled = true;
+                            updateUserInStorage(currentUser);
+                            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                            showNotification('2FA enabled successfully','success');
+                            closeModal(twofaSetupModal);
+                        } else {
+                            document.getElementById('twofa-enable-error').textContent = 'Invalid code';
+                            document.getElementById('twofa-enable-error').style.display = 'block';
+                        }
+                    });
+                }
+            }
+
+            function verifyTOTP(secretBase32, token) {
+                try {
+                    let totp = new OTPAuth.TOTP({
+                        secret: OTPAuth.Secret.fromBase32(secretBase32),
+                        digits: 6,
+                        period: 30
+                    });
+                    let delta = totp.validate({ token, window: 1 });
+                    return delta !== null;
+                } catch (e) { return false; }
+            }
+
+            function verifyTwoFACode() {
+                const code = twofaVerifyCode.value;
+                if (!pending2FAUser) return;
+                if (verifyTOTP(pending2FAUser.twoFactorSecret, code)) {
+                    currentUser = { ...pending2FAUser };
+                    ensureUserHasAddress(currentUser);
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    updateUIForLoggedInUser();
+                    startCountdown(); updateProgressBar(); updateKYCUI();
+                    closeModal(twofaVerifyModal);
+                    pending2FAUser = null;
+                    showNotification('2FA verification successful','success');
+                    showCampaign();
+                } else {
+                    twofaVerifyError.textContent = 'Invalid code, try again';
+                    twofaVerifyError.style.display = 'block';
+                }
+            }
+
+            function showError(id, msg) { const el=document.getElementById(id); if(el) { el.textContent=msg; el.style.display='block'; } }
+            function hideError(id) { const el=document.getElementById(id); if(el) el.style.display='none'; }
+
+        })();
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
